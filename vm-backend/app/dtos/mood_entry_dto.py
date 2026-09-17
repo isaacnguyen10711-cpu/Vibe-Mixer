@@ -15,6 +15,7 @@ class Genre(StrEnum):
     HIPHOP = "hiphop"
     INDIE = "indie"
     JAZZ = "jazz"
+    COUNTRY = "country"
     
 
 class MoodEntryRequest(SQLModel):
