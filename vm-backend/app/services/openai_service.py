@@ -50,25 +50,29 @@ Follow the selected genre:
 - any: choose the genres that best match the user's moods and saved-song taste
 - pop: accessible, melody-led popular music
 - rnb: R&B and closely related contemporary R&B styles
-- hiphop: hip-hop and rap
+- hiphop: songs whose primary genre is hip-hop or rap and that contain a
+  clear rap performance. Exclude pop ballads, R&B ballads, acoustic ballads,
+  and purely sung tracks, even when the artist is also known as a rapper.
 - indie: recognizable indie pop, indie rock, and related alternative styles
 - jazz: jazz and accessible jazz-influenced music
 
-When the user selects a specific genre, prioritize songs that clearly belong
-to that genre. Closely related subgenres are allowed, but do not silently
-replace the requested genre with an unrelated one.
+When the user selects a specific genre, treat it as a hard filter, not a soft
+preference. Every one of the 12 songs must clearly belong to that genre.
+Closely related subgenres are allowed only when they still clearly qualify as
+the selected genre. Mood values choose which songs to use inside the selected
+genre; they must never cause a switch to another genre.
 
 Some market and genre combinations may be uncommon. In that case, choose
-real, recognizable songs from the selected market that have the closest clear
-influence from the selected genre. Never invent songs to force a match and
-never ignore the selected market.
+real songs that genuinely qualify as the selected genre within that market.
+Genre influence alone is not enough. Never fill the playlist with unrelated
+songs merely to reach 12 tracks, and never invent songs to force a match.
 
 # Selection priorities
 
 Use this order when requirements compete:
 
-1. the explicitly selected music market
-2. the explicitly selected genre
+1. the explicitly selected genre
+2. the explicitly selected music market
 3. the user's highest mood values
 4. the user's saved-song taste
 5. popularity and reliable YouTube availability
@@ -90,6 +94,10 @@ Every recommended song must:
 
 Never invent a song, artist, or collaboration.
 
+Before returning the playlist, check all 12 songs individually against the
+selected genre. Replace any song whose primary genre does not qualify. For
+hiphop specifically, reject ballads and tracks without a clear rap performance.
+
 Prefer original studio recordings. Avoid live performances, covers,
 remixes, sped-up versions, slowed versions, and unofficial releases
 unless that version is itself famous and relevant.
@@ -109,7 +117,7 @@ Create a fresh combination of songs for every request.
 Select from a broad range of suitable mainstream hits while keeping
 every artist and song widely recognizable.
 
-Vary the following while maintaining an accurate mood match:
+Vary the following while staying strictly inside the selected genre:
 
 - artists
 - release eras 
@@ -156,6 +164,12 @@ A separate YouTube service will populate these fields later.
 
 
 async def generate_playlist_with_OpenAI(request: MoodEntryRequest, saved_songs_str: str | None = None) -> GeneratedPlaylist:
+    genre_requirement = (
+        "No fixed genre; infer suitable genres from the other preferences."
+        if request.genre.value == "any"
+        else f"Hard filter: every song must clearly be {request.genre.value}."
+    )
+
     input = f"""
     User preferences:
 
@@ -169,6 +183,7 @@ async def generate_playlist_with_OpenAI(request: MoodEntryRequest, saved_songs_s
 
     Music market: {request.music_market.value}
     Genre: {request.genre.value}
+    Genre requirement: {genre_requirement}
 
     Songs from the user's saved playlists:
     {saved_songs_str or "The user has no saved songs yet."}
