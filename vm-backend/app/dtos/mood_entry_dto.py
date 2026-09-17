@@ -3,9 +3,19 @@ from enum import StrEnum
     
 
 class MusicMarket(StrEnum):
+    ANY = "any"
     USUK = "usuk"
     VPOP = "vpop"
     KPOP = "kpop"
+
+class Genre(StrEnum):
+    ANY = "any"
+    POP = "pop"
+    RNB = "rnb"
+    HIPHOP = "hiphop"
+    INDIE = "indie"
+    JAZZ = "jazz"
+    COUNTRY = "country"
     
 
 class MoodEntryRequest(SQLModel):
@@ -15,4 +25,5 @@ class MoodEntryRequest(SQLModel):
     anxious: int = Field(default=1, ge=1, le=5)
     sad: int = Field(default=1, ge=1, le=5)
     angry: int = Field(default=1, ge=1, le=5)
-    music_market: MusicMarket = MusicMarket.USUK
+    music_market: MusicMarket = MusicMarket.ANY
+    genre: Genre = Genre.ANY
