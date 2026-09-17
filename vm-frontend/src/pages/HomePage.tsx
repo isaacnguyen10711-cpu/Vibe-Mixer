@@ -9,6 +9,7 @@ import IsLoadingPopUp from '../components/IsLoadingPopUp';
 import PopupDialog from '../components/PopupDialog';
 import type { GeneratedPlaylistData } from '../types/playlist';
 import { Link } from 'react-router';
+import GenreDropDownButton from '../components/GenreDropDownButton';
 import { User } from 'lucide-react';
 import PlayAllVideosButton from '../components/PlayAllSongsButton';
 import { API_URL } from '../config';
@@ -22,7 +23,8 @@ function HomePage() {
     const [sad, setSad] = useState(1);
     const [anxious, setAnxious] = useState(1);
     const [angry, setAngry] = useState(1);
-    const [musicMarket, setMusicMarket] = useState("usuk");
+    const [musicMarket, setMusicMarket] = useState("any");
+    const [genre, setGenre] = useState("any");
 
     const [loading, setLoading] = useState(false);
     const [popUpMessage, setPopUpMessage] = useState<string | null>(null);
@@ -93,7 +95,7 @@ function HomePage() {
             const response = await fetch(responseUrl, {
                 method: 'POST',
                 headers: headers,
-                body: JSON.stringify({ happy, energetic, calm, sad, anxious, angry, music_market: musicMarket }),
+                body: JSON.stringify({ happy, energetic, calm, sad, anxious, angry, music_market: musicMarket, genre: genre }),
             });
 
             if (!response.ok) {
@@ -257,11 +259,16 @@ function HomePage() {
                             <h2 className="text-2xl font-bold text-violet-950 md:text-3xl">
                                 How are you feeling today?
                             </h2>
-
+                            <div className="flex flex-row items-center gap-4 md:gap-6">
                             <MusicMarketDropDownButton
                                 value={musicMarket}
                                 onChange={setMusicMarket}
                             />
+                            <GenreDropDownButton
+                                value={genre}
+                                onChange={setGenre}
+                            />
+                            </div>
                         </div>
 
                         <div className="border-l-4 border-violet-400 pl-4">

@@ -53,7 +53,6 @@ Follow the selected genre:
 - hiphop: hip-hop and rap
 - indie: recognizable indie pop, indie rock, and related alternative styles
 - jazz: jazz and accessible jazz-influenced music
-- country: country and closely related country-pop styles
 
 When the user selects a specific genre, prioritize songs that clearly belong
 to that genre. Closely related subgenres are allowed, but do not silently
