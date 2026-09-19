@@ -106,6 +106,7 @@ async def save_playlist(playlist: GeneratedPlaylist, db: DatabaseSession, user: 
     for song in playlist.songs:
         new_song = Songs(
             title=song.title,
+            description=song.description,
             artist=song.artist,
             duration=song.duration,
             youtube_url=song.youtube_url,

@@ -13,6 +13,7 @@ class Songs(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     playlist_id: int = Field(foreign_key="playlists.id", ondelete="CASCADE", index=True)
     title: str = Field(max_length=100)
+    description: str | None = Field(default=None, max_length=255)
     artist: str = Field(max_length=100)
     duration: int | None = Field(default=None, ge=0)
     youtube_url: str | None = Field(default=None, max_length=255)
