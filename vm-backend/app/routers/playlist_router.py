@@ -23,9 +23,8 @@ async def generate_playlist(request: Request, mood_data: MoodEntryRequest):
     try:
         playlist = await generate_playlist_with_OpenAI(mood_data)
         for song in playlist.songs:
-            #Search for the song on YouTube and retrieve its video ID, description, thumbnail URL, and duration.
+            #Search for the song on YouTube and retrieve its URL, thumbnail URL, and duration.
             video_data = await search_youtube_video(f"{song.title} by {song.artist}")
-            song.description = video_data['description']
             song.youtube_url = video_data['youtube_url']
             song.thumbnail_url = video_data['thumbnail_url']
             song.duration = video_data['duration']
@@ -57,9 +56,8 @@ async def generate_personalised_playlist(request: Request, mood_data: MoodEntryR
     try: 
         playlist = await generate_playlist_with_OpenAI(mood_data, saved_songs_str)
         for song in playlist.songs:
-            #Search for the song on YouTube and retrieve its video ID, description, thumbnail URL, and duration.
+            #Search for the song on YouTube and retrieve its URL, thumbnail URL, and duration.
             video_data = await search_youtube_video(f"{song.title} by {song.artist}")
-            song.description = video_data['description']
             song.youtube_url = video_data['youtube_url']
             song.thumbnail_url = video_data['thumbnail_url']
             song.duration = video_data['duration']
@@ -106,7 +104,6 @@ async def save_playlist(playlist: GeneratedPlaylist, db: DatabaseSession, user: 
     for song in playlist.songs:
         new_song = Songs(
             title=song.title,
-            description=song.description,
             artist=song.artist,
             duration=song.duration,
             youtube_url=song.youtube_url,

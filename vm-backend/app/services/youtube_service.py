@@ -9,7 +9,7 @@ service = build('youtube', 'v3', developerKey=settings.YOUTUBE_API_KEY)
 #This api call searches for a video on YouTube based on a search query.
 async def search_youtube_video(search_query: str) -> dict:
     try:
-        #service.search().list() is used to get the videoId, title, description and thumbnail_url of the first video that matches the search query.
+        #service.search().list() is used to get the video ID and thumbnail URL of the first matching video.
         video_request = service.search().list(
             part='snippet',
             q=search_query, 
@@ -25,7 +25,6 @@ async def search_youtube_video(search_query: str) -> dict:
             raise ValueError(f"No video found for query: {search_query}")
         video_id = response['items'][0]['id']['videoId']
         youtube_url = f"https://www.youtube.com/watch?v={video_id}"
-        description = response['items'][0]['snippet']['description']
         thumbnail_url = response['items'][0]['snippet']['thumbnails']['default']['url']
 
 
@@ -49,7 +48,6 @@ async def search_youtube_video(search_query: str) -> dict:
 
     return {
         'youtube_url': youtube_url,
-        'description': description, 
         'thumbnail_url': thumbnail_url,
         'duration': duration
     }

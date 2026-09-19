@@ -153,12 +153,11 @@ For each song, provide only the correct song title and primary artist.
 
 Do not invent or estimate:
 
-- description
 - duration
 - YouTube URL
 - thumbnail URL
 
-Set description, duration, youtube_url, and thumbnail_url to null.
+Set duration, youtube_url, and thumbnail_url to null.
 A separate YouTube service will populate these fields later.
 """
 
