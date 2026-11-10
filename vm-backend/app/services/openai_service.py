@@ -134,6 +134,13 @@ Include a balanced mixture of:
 
 Do not include more than one song by the same primary artist.
 
+# Web search
+
+Use web search to check current charts and recent releases for the selected
+market and genre, so the playlist can include songs that are popular right
+now and not only older hits. Also use it to confirm a song's exact title and
+artist when you are unsure.
+
 Vary the combination between requests, but never sacrifice mainstream
 recognition merely to make the playlist less predictable. Popularity,
 accuracy, and mood relevance are more important than randomness.
@@ -197,7 +204,10 @@ async def generate_playlist_with_OpenAI(request: MoodEntryRequest, saved_songs_s
         input=input,
         #Parse the response into a GeneratedPlaylist object
         text_format=GeneratedPlaylist,
-        reasoning={"effort": "none"}
+        #let the model search the web so it can find newer songs
+        tools=[{"type": "web_search"}],
+        #web search doesn't work well with no reasoning, so bump it to medium
+        reasoning={"effort": "medium"}
     )
     #Extract the parsed playlist from the response and validate its format.
     playlist = response.output_parsed
