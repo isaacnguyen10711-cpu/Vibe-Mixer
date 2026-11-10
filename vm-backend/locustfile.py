@@ -1,5 +1,5 @@
 from locust import HttpUser, between, task
 
 
-class MoodMixerUser(HttpUser):
+class VibeMixerUser(HttpUser):
     pass
