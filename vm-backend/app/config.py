@@ -1,4 +1,9 @@
+import os
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+#Docker puts secrets here. Only use it if it exists so local runs don't warn.
+SECRETS_DIR = "/run/secrets" if os.path.isdir("/run/secrets") else None
 
 
 class Settings(BaseSettings):
@@ -16,8 +21,12 @@ class Settings(BaseSettings):
     
     YOUTUBE_API_KEY: str
 
-    #Tell Pydantic where to find local environment variables.
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    #Local runs read .env, Docker reads the secret files.
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        secrets_dir=SECRETS_DIR,
+    )
     
 
 
