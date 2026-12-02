@@ -4,24 +4,11 @@ services:
       context: .
     ports:
       - 8000:8000
-    # not secret, so plain env vars are fine
-    environment:
-      - JWT_ALGORITHM=${JWT_ALGORITHM}
-      - OPENAI_MODEL=${OPENAI_MODEL}
-    # each one shows up as a file in /run/secrets inside the container
+    # shows up inside the container at /run/secrets/env_file
     secrets:
-      - database_url
-      - jwt_secret_key
-      - openai_api_key
-      - youtube_api_key
+      - env_file
 
-# where each secret comes from on my machine
+# the whole .env file is the secret
 secrets:
-  database_url:
-    file: ./secrets/database_url.txt
-  jwt_secret_key:
-    file: ./secrets/jwt_secret_key.txt
-  openai_api_key:
-    file: ./secrets/openai_api_key.txt
-  youtube_api_key:
-    file: ./secrets/youtube_api_key.txt
+  env_file:
+    file: ./.env
