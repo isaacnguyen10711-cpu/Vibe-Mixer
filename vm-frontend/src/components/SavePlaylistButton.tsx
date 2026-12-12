@@ -6,7 +6,7 @@ function SavePlaylistButton(props: SavePlaylistButtonProps) {
     return (
         <button
             type="button"
-            className="inline-flex min-h-12 w-32 items-center justify-center rounded-lg border-2 border-violet-500 bg-white px-2 py-2 text-sm font-semibold leading-tight text-violet-700 shadow-[0_7px_0_rgb(91_33_182)] transition duration-300 hover:-translate-y-1 hover:cursor-pointer hover:scale-105 hover:bg-violet-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 active:scale-95 md:w-38 md:text-base lg:py-3 lg:w-48 lg:text-lg"
+            className="inline-flex min-h-12 w-32 items-center justify-center rounded-xl border-2 border-violet-500 bg-white px-2 py-2 text-sm font-semibold leading-tight text-violet-700 transition-colors duration-200 hover:cursor-pointer hover:border-violet-600 hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 active:scale-95 md:w-38 md:text-base lg:py-3 lg:w-48 lg:text-lg"
             onClick={props.onClick}
         >
             Save Playlist
