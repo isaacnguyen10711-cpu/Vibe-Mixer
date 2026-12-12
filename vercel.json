@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "vm-frontend/",
+      "framework": "vite"
+    },
+    "backend": {
+      "root": "vm-backend/",
+      "framework": "fastapi",
+      "entrypoint": "app.main:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/auth/(.*)", "destination": { "service": "backend" } },
+    { "source": "/playlist/(.*)", "destination": { "service": "backend" } },
+    { "source": "/playlist-songs/(.*)", "destination": { "service": "backend" } },
+    { "source": "/users/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
